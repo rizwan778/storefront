@@ -1,0 +1,19 @@
+<h1>Orders for {{ customer.first_name }}</h1>
+
+{% for order in orders %}
+    <div>
+        <h3>Order #{{ order.id }}</h3>
+        <p>Status: {{ order.get_payment_status_display }}</p>
+        <p>Placed At: {{ order.placed_at }}</p>
+
+        <ul>
+            {% for item in order.orderitem_set.all %}
+                <li>
+                    {{ item.product.name }} -
+                    Qty: {{ item.quantity }} -
+                    Unit Price: ${{ item.unit_price }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endfor %}

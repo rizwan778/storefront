@@ -1,0 +1,9 @@
+<h1>Cart #{{ cart.id }}</h1>
+
+{% for item in items %}
+    <div>
+        <p>{{ item.product.name }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p>Price: ${{ item.product.price }}</p>
+    </div>
+{% endfor %}

@@ -1,0 +1,7 @@
+<h1>Liked Items</h1>
+
+{% for item in liked_items %}
+    <p>{{ item.content_object }}</p>
+{% empty %}
+    <p>No liked items.</p>
+{% endfor %}
